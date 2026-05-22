@@ -1,0 +1,277 @@
+{
+  "info": {
+    "_postman_id": "67fa0156-359d-4a6f-9e86-fdab6e7e750b",
+    "name": "Secure Banking Transaction System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "53770896",
+    "_collection_link": "https://go.postman.co/collection/53770896-67fa0156-359d-4a6f-9e86-fdab6e7e750b?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Post Register",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"name\":\"Udaykiran\",\r\n  \"email\":\"udaykiran@gmail.com\",\r\n  \"password\":\"12345\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/auth/register",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "auth",
+            "register"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Post Login",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"email\":\"udaykiran@gmail.com\",\r\n  \"password\":\"12345\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/auth/login",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "auth",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Post Accounts",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1ZGF5a2lyYW5AZ21haWwuY29tIiwiaWF0IjoxNzc5NDEzNjk3LCJleHAiOjE3Nzk1MDAwOTd9.JMWpLOmqJmBXfQN8AlesNGq_MPPfiZ805qLVh5OMWfU",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n   \"accountNumber\":\"ACC1002\",\r\n   \"balance\":3000\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/accounts",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "accounts"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Post Deposit",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1ZGF5a2lyYW5AZ21haWwuY29tIiwiaWF0IjoxNzc5NDEzNjk3LCJleHAiOjE3Nzk1MDAwOTd9.JMWpLOmqJmBXfQN8AlesNGq_MPPfiZ805qLVh5OMWfU",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/accounts/deposit?accountNumber=ACC1001&amount=2000",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "accounts",
+            "deposit"
+          ],
+          "query": [
+            {
+              "key": "accountNumber",
+              "value": "ACC1001"
+            },
+            {
+              "key": "amount",
+              "value": "2000"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Post Withdraw",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1ZGF5a2lyYW5AZ21haWwuY29tIiwiaWF0IjoxNzc5NDEzNjk3LCJleHAiOjE3Nzk1MDAwOTd9.JMWpLOmqJmBXfQN8AlesNGq_MPPfiZ805qLVh5OMWfU",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/api/accounts/withdraw?accountNumber=ACC1001&amount=1000",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "accounts",
+            "withdraw"
+          ],
+          "query": [
+            {
+              "key": "accountNumber",
+              "value": "ACC1001"
+            },
+            {
+              "key": "amount",
+              "value": "1000"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Post Transfer",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1ZGF5a2lyYW5AZ21haWwuY29tIiwiaWF0IjoxNzc5NDEzNjk3LCJleHAiOjE3Nzk1MDAwOTd9.JMWpLOmqJmBXfQN8AlesNGq_MPPfiZ805qLVh5OMWfU",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n   \"fromAccount\":\"ACC1001\",\r\n   \"toAccount\":\"ACC1002\",\r\n   \"amount\":1000\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/accounts/transfer",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "accounts",
+            "transfer"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Accounts",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1ZGF5a2lyYW5AZ21haWwuY29tIiwiaWF0IjoxNzc5NDEzNjk3LCJleHAiOjE3Nzk1MDAwOTd9.JMWpLOmqJmBXfQN8AlesNGq_MPPfiZ805qLVh5OMWfU",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/api/accounts",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "accounts"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Transactions",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1ZGF5a2lyYW5AZ21haWwuY29tIiwiaWF0IjoxNzc5NDE5NjI1LCJleHAiOjE3Nzk1MDYwMjV9.R2vt8o9q4IhVOD9U6kM_Qwc8_M_jzQKiGkvGL9eIq2U",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/api/transactions",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "transactions"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
